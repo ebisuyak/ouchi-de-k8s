@@ -1,0 +1,22 @@
+---
+kind: ReplicaSet
+apiVersion: apps/v1
+metadata:
+  name: sample-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sample-app
+  template:
+    metadata:
+      labels:
+        app: sample-app
+        tier: frontend
+        track: stable
+    spec:
+      containers:
+      - name: sample-app
+        image: ghcr.io/<GITHUB_USERNAME>/sample-app:v1
+        ports:
+        - containerPort: 3000
